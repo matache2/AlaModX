@@ -5,1862 +5,756 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0E121A">
-<meta name="description" content="AlaModX — Desarrollo independiente de custom ROMs. Segunda vida para el hardware clásico.">
-<title>AlaModX — Custom ROM Development</title>
+<meta name="description" content="AlaModX — Android Legacy All-In-One Modification eXtras. Old devices. New life.">
+<title>AlaModX — Old devices. New life.</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg:#0E121A;
-    --surface:#181F2C;
-    --surface-2:#222B3C;
-    --surface-3:#29364A;
-    --blue:#8AB4F8;
-    --blue-soft:#ADCFFF;
-    --yellow:#FCD663;
-    --green:#81C995;
-    --text:#E5EAF3;
-    --muted:#9BA9BD;
-    --border:rgba(255,255,255,.07);
-    --radius:28px;
-    --pill:999px;
-    --font:'Outfit',sans-serif;
-    --mono:'JetBrains Mono',monospace;
-    --transition:.25s cubic-bezier(.2,.8,.2,1);
-}
-
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html {
-    scroll-behavior:smooth;
-    scroll-padding-top:110px;
-}
-
-body {
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--font);
-    overflow-x:hidden;
-    line-height:1.6;
-}
-
-a {
-    color:inherit;
-    text-decoration:none;
-}
-
-button {
-    font:inherit;
-}
-
-::selection {
-    background:var(--blue);
-    color:var(--bg);
-}
-
-.container {
-    width:min(1120px,calc(100% - 40px));
-    margin:auto;
-}
-
-section {
-    padding:85px 0;
-}
-
-.eyebrow {
-    color:var(--blue);
-    font-family:var(--mono);
-    font-size:.72rem;
-    letter-spacing:1.5px;
-    text-transform:uppercase;
-    margin-bottom:12px;
-}
-
-.section-title {
-    font-size:clamp(2rem,5vw,3rem);
-    font-weight:800;
-    letter-spacing:-1.5px;
-    line-height:1.12;
-    margin-bottom:12px;
-}
-
-.section-description {
-    color:var(--muted);
-    max-width:620px;
-    margin-bottom:32px;
-}
-
-/* NAVIGATION */
-
-.nav-wrapper {
-    position:fixed;
-    top:18px;
-    left:0;
-    width:100%;
-    z-index:100;
-    padding:0 20px;
-}
-
-.navbar {
-    max-width:1080px;
-    margin:auto;
-    min-height:72px;
-    background:rgba(24,31,44,.88);
-    backdrop-filter:blur(24px);
-    -webkit-backdrop-filter:blur(24px);
-    border:1px solid var(--border);
-    border-radius:var(--pill);
-    padding:0 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    box-shadow:0 12px 40px rgba(0,0,0,.2);
-    position:relative;
-}
-
-.brand {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-weight:800;
-    font-size:1.15rem;
-}
-
-.brand img,
-.brand-fallback {
-    width:42px;
-    height:42px;
-    object-fit:contain;
-    border-radius:50%;
-}
-
-.brand-fallback {
-    display:none;
-    place-items:center;
-    background:var(--surface-3);
-    color:var(--blue);
-    font-weight:900;
-}
-
-.nav-links {
-    display:flex;
-    align-items:center;
-    gap:22px;
-}
-
-.nav-links a {
-    color:var(--muted);
-    font-size:.85rem;
-    font-weight:600;
-    transition:var(--transition);
-}
-
-.nav-links a:hover {
-    color:var(--blue);
-}
-
-.nav-actions {
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.lang-button,
-.mobile-menu {
-    background:var(--surface-2);
-    border:1px solid var(--border);
-    color:var(--text);
-    border-radius:var(--pill);
-    cursor:pointer;
-    transition:var(--transition);
-}
-
-.lang-button {
-    padding:10px 16px;
-    font-size:.8rem;
-    font-weight:700;
-}
-
-.lang-button:hover {
-    color:var(--blue);
-    background:var(--surface-3);
-}
-
-.mobile-menu {
-    display:none;
-    width:42px;
-    height:42px;
-    font-size:1.2rem;
-}
-
-/* HERO */
-
-.hero {
-    min-height:740px;
-    padding:180px 0 100px;
-    display:flex;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
-}
-
-.hero::before {
-    content:"";
-    position:absolute;
-    width:650px;
-    height:650px;
-    right:-200px;
-    top:-100px;
-    background:radial-gradient(circle,rgba(89,139,220,.15),transparent 70%);
-    pointer-events:none;
-}
-
-.hero::after {
-    content:"";
-    position:absolute;
-    width:400px;
-    height:400px;
-    left:-250px;
-    bottom:-200px;
-    background:radial-gradient(circle,rgba(129,201,149,.08),transparent 70%);
-    pointer-events:none;
-}
-
-.hero-content {
-    position:relative;
-    z-index:2;
-    max-width:850px;
-    animation:fadeUp .8s ease both;
-}
-
-.status-pill {
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    padding:9px 16px;
-    border-radius:var(--pill);
-    background:rgba(252,214,99,.1);
-    color:var(--yellow);
-    border:1px solid rgba(252,214,99,.2);
-    font-size:.78rem;
-    font-weight:700;
-    margin-bottom:27px;
-}
-
-.status-dot {
-    width:8px;
-    height:8px;
-    background:var(--yellow);
-    border-radius:50%;
-    box-shadow:0 0 12px var(--yellow);
-}
-
-.hero h1 {
-    font-size:clamp(3.2rem,8vw,6.5rem);
-    font-weight:900;
-    letter-spacing:-5px;
-    line-height:.99;
-}
-
-.hero h1 span {
-    color:var(--blue);
-}
-
-.hero-description {
-    color:var(--muted);
-    font-size:1.1rem;
-    max-width:600px;
-    margin:28px 0 34px;
-    line-height:1.8;
-}
-
-.hero-buttons {
-    display:flex;
-    flex-wrap:wrap;
-    gap:13px;
-}
-
-.btn {
-    display:inline-flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    padding:15px 25px;
-    border-radius:var(--pill);
-    font-size:.9rem;
-    font-weight:800;
-    transition:var(--transition);
-    cursor:pointer;
-    border:1px solid transparent;
-}
-
-.btn-primary {
-    background:var(--blue);
-    color:#101927;
-}
-
-.btn-primary:hover {
-    background:var(--blue-soft);
-    transform:translateY(-3px);
-    box-shadow:0 10px 30px rgba(138,180,248,.2);
-}
-
-.btn-secondary {
-    background:var(--surface-2);
-    color:var(--text);
-    border-color:var(--border);
-}
-
-.btn-secondary:hover {
-    background:var(--surface-3);
-    transform:translateY(-3px);
-}
-
-.hero-meta {
-    margin-top:55px;
-    display:flex;
-    gap:35px;
-    flex-wrap:wrap;
-}
-
-.meta-item strong {
-    display:block;
-    font-size:1.5rem;
-    font-weight:800;
-}
-
-.meta-item span {
-    color:var(--muted);
-    font-size:.8rem;
-}
-
-/* CARDS */
-
-.bento-grid {
-    display:grid;
-    grid-template-columns:repeat(12,1fr);
-    gap:18px;
-}
-
-.card {
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:32px;
-    padding:28px;
-    transition:var(--transition);
-    position:relative;
-    overflow:hidden;
-}
-
-.card:hover {
-    transform:translateY(-4px);
-    border-color:rgba(138,180,248,.2);
-    background:#1B2433;
-}
-
-.card-label {
-    color:var(--muted);
-    font-size:.76rem;
-    text-transform:uppercase;
-    letter-spacing:1.3px;
-    font-weight:700;
-    margin-bottom:15px;
-}
-
-/* DEVICE */
-
-.device-card {
-    grid-column:span 7;
-}
-
-.device-top {
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:15px;
-    margin-bottom:25px;
-}
-
-.device-top h3 {
-    font-size:1.8rem;
-    line-height:1.2;
-}
-
-.device-code {
-    font-family:var(--mono);
-    font-size:.78rem;
-    color:var(--blue);
-    margin-top:8px;
-}
-
-.device-icon {
-    width:65px;
-    height:65px;
-    border-radius:23px;
-    background:var(--surface-2);
-    display:grid;
-    place-items:center;
-    font-size:2rem;
-}
-
-.chip-list {
-    display:flex;
-    flex-wrap:wrap;
-    gap:9px;
-}
-
-.chip {
-    background:var(--surface-2);
-    border:1px solid var(--border);
-    border-radius:var(--pill);
-    padding:9px 14px;
-    font-size:.78rem;
-    font-weight:600;
-}
-
-.chip.blue {
-    background:rgba(138,180,248,.12);
-    color:var(--blue);
-}
-
-.chip.green {
-    background:rgba(129,201,149,.12);
-    color:var(--green);
-}
-
-.chip.yellow {
-    background:rgba(252,214,99,.1);
-    color:var(--yellow);
-}
-
-.os-transition {
-    display:flex;
-    align-items:center;
-    gap:13px;
-    margin-top:28px;
-    flex-wrap:wrap;
-}
-
-.os-version {
-    padding:13px 16px;
-    border-radius:18px;
-    background:var(--surface-2);
-    font-size:.8rem;
-    font-weight:700;
-}
-
-.os-version.highlight {
-    background:rgba(138,180,248,.13);
-    color:var(--blue);
-}
-
-.os-arrow {
-    color:var(--blue);
-    font-size:1.3rem;
-}
-
-.team-card {
-    grid-column:span 5;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-}
-
-.team-number {
-    font-size:4.5rem;
-    line-height:1;
-    font-weight:900;
-    color:var(--yellow);
-    letter-spacing:-4px;
-}
-
-.team-card h3 {
-    font-size:1.6rem;
-    margin:15px 0 10px;
-}
-
-.team-card p {
-    color:var(--muted);
-    font-size:.9rem;
-}
-
-.team-members {
-    display:flex;
-    gap:10px;
-    margin-top:30px;
-}
-
-.member {
-    width:45px;
-    height:45px;
-    border-radius:50%;
-    background:var(--surface-3);
-    color:var(--blue);
-    display:grid;
-    place-items:center;
-    font-weight:800;
-    border:2px solid var(--surface);
-}
-
-/* ROADMAP */
-
-.roadmap-section {
-    background:linear-gradient(180deg,transparent,rgba(24,31,44,.35),transparent);
-}
-
-.roadmap-card {
-    grid-column:span 12;
-    padding:35px;
-}
-
-.roadmap-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    margin-bottom:30px;
-}
-
-.roadmap-header h3 {
-    font-size:1.55rem;
-}
-
-.overall-progress {
-    font-family:var(--mono);
-    color:var(--blue);
-    font-size:.85rem;
-    background:rgba(138,180,248,.1);
-    padding:10px 15px;
-    border-radius:var(--pill);
-    white-space:nowrap;
-}
-
-.progress-track {
-    width:100%;
-    height:12px;
-    border-radius:var(--pill);
-    background:var(--surface-3);
-    overflow:hidden;
-}
-
-.progress-fill {
-    height:100%;
-    border-radius:var(--pill);
-    background:linear-gradient(90deg,#6398E8,#8AB4F8);
-    transition:width 1s ease;
-}
-
-.roadmap-list {
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px 25px;
-}
-
-.roadmap-item {
-    padding:17px;
-    background:var(--surface-2);
-    border-radius:22px;
-    border:1px solid transparent;
-    transition:var(--transition);
-}
-
-.roadmap-item:hover {
-    border-color:rgba(138,180,248,.2);
-    transform:translateX(3px);
-}
-
-.roadmap-item-top {
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    gap:10px;
-    margin-bottom:12px;
-}
-
-.roadmap-name {
-    font-weight:700;
-    font-size:.9rem;
-}
-
-.roadmap-percent {
-    font-family:var(--mono);
-    font-size:.76rem;
-    color:var(--blue);
-    white-space:nowrap;
-}
-
-.roadmap-detail {
-    font-size:.76rem;
-    color:var(--muted);
-    margin-bottom:12px;
-}
-
-.roadmap-item .progress-track {
-    height:7px;
-}
-
-.roadmap-item.done .progress-fill {
-    background:var(--green);
-}
-
-.roadmap-item.pending .progress-fill {
-    background:var(--surface-3);
-}
-
-.roadmap-item.warning .progress-fill {
-    background:var(--yellow);
-}
-
-/* RELEASES */
-
-.release-card {
-    grid-column:span 7;
-    background:linear-gradient(145deg,#202E45,#181F2C 70%);
-}
-
-.release-card h3 {
-    font-size:1.8rem;
-    margin-bottom:12px;
-}
-
-.release-card p,
-.release-side p {
-    color:var(--muted);
-    font-size:.9rem;
-}
-
-.release-side {
-    grid-column:span 5;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-}
-
-.release-icon {
-    font-size:3rem;
-    margin-bottom:18px;
-}
-
-.release-side h3 {
-    font-size:1.5rem;
-    margin-bottom:10px;
-}
-
-.release-side p {
-    margin-bottom:24px;
-}
-
-.release-status {
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:9px 13px;
-    border-radius:var(--pill);
-    background:rgba(252,214,99,.1);
-    color:var(--yellow);
-    font-size:.76rem;
-    font-weight:800;
-    margin:18px 0;
-}
-
-.release-status::before {
-    content:"";
-    width:7px;
-    height:7px;
-    background:var(--yellow);
-    border-radius:50%;
-}
-
-.filename {
-    display:block;
-    font-family:var(--mono);
-    color:var(--muted);
-    font-size:.76rem;
-    padding:16px;
-    background:rgba(0,0,0,.2);
-    border-radius:17px;
-    margin-top:15px;
-    overflow-wrap:anywhere;
-}
-
-.full-button {
-    width:100%;
-}
-
-/* VERSIONS */
-
-.version-card {
-    grid-column:span 6;
-}
-
-.version-number {
-    font-family:var(--mono);
-    color:var(--blue);
-    font-size:.8rem;
-    margin-bottom:12px;
-}
-
-.version-card h3 {
-    font-size:1.35rem;
-    margin-bottom:8px;
-}
-
-.version-card p {
-    color:var(--muted);
-    font-size:.86rem;
-    margin-bottom:18px;
-}
-
-.version-card.current {
-    border-color:rgba(252,214,99,.25);
-}
-
-/* INSTALLATION */
-
-.install-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:16px;
-}
-
-.install-card {
-    background:var(--surface);
-    border:1px solid var(--border);
-    padding:25px;
-    border-radius:27px;
-    transition:var(--transition);
-}
-
-.install-card:hover {
-    transform:translateY(-5px);
-    background:var(--surface-2);
-}
-
-.install-number {
-    width:44px;
-    height:44px;
-    border-radius:16px;
-    display:grid;
-    place-items:center;
-    background:rgba(138,180,248,.13);
-    color:var(--blue);
-    font-weight:900;
-    margin-bottom:23px;
-}
-
-.install-card h3 {
-    font-size:1.1rem;
-    margin-bottom:10px;
-}
-
-.install-card p {
-    color:var(--muted);
-    font-size:.83rem;
-    line-height:1.7;
-}
-
-.install-warning {
-    margin-top:22px;
-    background:rgba(252,214,99,.08);
-    border:1px solid rgba(252,214,99,.16);
-    border-radius:23px;
-    padding:20px 24px;
-    display:flex;
-    gap:14px;
-    color:var(--yellow);
-    font-size:.85rem;
-}
-
-.install-warning p {
-    color:var(--muted);
-}
-
-/* ABOUT */
-
-.about-card {
-    grid-column:span 12;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:35px;
-    background:var(--surface-2);
-}
-
-.about-card h3 {
-    font-size:1.7rem;
-    margin-bottom:10px;
-}
-
-.about-card p {
-    color:var(--muted);
-    max-width:700px;
-}
-
-.about-symbol {
-    font-size:4rem;
-    color:var(--blue);
-}
-
-/* CONTACT */
-
-.contact-card {
-    grid-column:span 12;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:25px;
-}
-
-.contact-card h3 {
-    font-size:1.6rem;
-    margin-bottom:8px;
-}
-
-.contact-card p {
-    color:var(--muted);
-    font-size:.9rem;
-}
-
-.contact-links {
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top:1px solid var(--border);
-    padding:35px 0;
-    margin-top:60px;
-}
-
-.footer-content {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.footer-brand {
-    font-size:1.1rem;
-    font-weight:900;
-}
-
-.footer-brand span {
-    color:var(--blue);
-}
-
-.footer-copy {
-    color:var(--muted);
-    font-size:.78rem;
-    margin-top:5px;
-}
-
-.footer-links {
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.footer-links a {
-    color:var(--muted);
-    font-size:.85rem;
-    font-weight:600;
-    transition:var(--transition);
-}
-
-.footer-links a:hover {
-    color:var(--blue);
-}
-
-/* ANIMATIONS */
-
-@keyframes fadeUp {
-    from {
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to {
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-.reveal {
-    opacity:0;
-    transform:translateY(25px);
-    transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible {
-    opacity:1;
-    transform:translateY(0);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-    .nav-links {
-        gap:12px;
-    }
-
-    .nav-links a {
-        font-size:.76rem;
-    }
-
-    .device-card,
-    .team-card,
-    .release-card,
-    .release-side {
-        grid-column:span 12;
-    }
-
-    .version-card {
-        grid-column:span 12;
-    }
-
-    .install-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .roadmap-list {
-        grid-template-columns:1fr;
-    }
-}
-
-@media(max-width:620px) {
-    .container {
-        width:min(100% - 30px,1120px);
-    }
-
-    section {
-        padding:65px 0;
-    }
-
-    .nav-wrapper {
-        padding:0 10px;
-        top:10px;
-    }
-
-    .navbar {
-        min-height:62px;
-        padding:0 13px;
-    }
-
-    .brand {
-        font-size:1rem;
-    }
-
-    .brand img,
-    .brand-fallback {
-        width:36px;
-        height:36px;
-    }
-
-    .mobile-menu {
-        display:block;
-    }
-
-    .nav-links {
-        display:none;
-        position:absolute;
-        top:72px;
-        left:10px;
-        right:10px;
-        padding:18px;
-        border-radius:25px;
-        background:var(--surface);
-        border:1px solid var(--border);
-        flex-direction:column;
-        align-items:stretch;
-        gap:0;
-    }
-
-    .nav-links.open {
-        display:flex;
-    }
-
-    .nav-links a {
-        padding:12px;
-        font-size:.95rem;
-    }
-
-    .hero {
-        min-height:680px;
-        padding-top:145px;
-    }
-
-    .hero h1 {
-        font-size:clamp(3rem,14vw,4.5rem);
-        letter-spacing:-3px;
-    }
-
-    .hero-description {
-        font-size:1rem;
-    }
-
-    .hero-meta {
-        gap:23px;
-    }
-
-    .card {
-        padding:23px;
-    }
-
-    .device-top h3 {
-        font-size:1.45rem;
-    }
-
-    .roadmap-card {
-        padding:22px;
-    }
-
-    .roadmap-header {
-        align-items:flex-start;
-        flex-direction:column;
-    }
-
-    .install-grid {
-        grid-template-columns:1fr;
-    }
-
-    .about-card,
-    .contact-card {
-        flex-direction:column;
-        align-items:flex-start;
-    }
-
-    .footer-content {
-        flex-direction:column;
-        align-items:flex-start;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior:auto !important;
-        animation-duration:.01ms !important;
-        transition-duration:.01ms !important;
-    }
-
-    .reveal {
-        opacity:1;
-        transform:none;
-    }
+:root{
+ --bg:#0E121A;--surface:#181F2C;--surface2:#222B3C;--surface3:#29364A;
+ --blue:#8AB4F8;--blue2:#ADCFFF;--yellow:#FCD663;--green:#81C995;
+ --text:#E5EAF3;--muted:#9BA9BD;--border:rgba(255,255,255,.075);
+ --font:'Outfit',sans-serif;--mono:'JetBrains Mono',monospace;
+ --pill:999px;--radius:28px;--ease:.25s cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:var(--blue);color:var(--bg)}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+section{padding:85px 0}
+.eyebrow{font:600 .72rem var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:13px}
+.section-title{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;letter-spacing:-1.6px;line-height:1.12;margin-bottom:13px}
+.section-desc{color:var(--muted);max-width:680px;margin-bottom:32px}
+.mono{font-family:var(--mono)}
+.accent{color:var(--blue)}
+.muted{color:var(--muted)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:32px;padding:28px;position:relative;overflow:hidden;transition:var(--ease)}
+.card:hover{transform:translateY(-4px);border-color:rgba(138,180,248,.25);background:#1B2433}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 23px;border:1px solid transparent;border-radius:var(--pill);font-size:.88rem;font-weight:800;cursor:pointer;transition:var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--blue);color:#101927}
+.btn-primary:hover{background:var(--blue2);box-shadow:0 10px 28px #8ab4f82b}
+.btn-secondary{background:var(--surface2);border-color:var(--border);color:var(--text)}
+.btn-secondary:hover{background:var(--surface3)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:var(--pill);font-size:.75rem;font-weight:800}
+.pill-green{background:#81c99518;color:var(--green);border:1px solid #81c99530}
+.pill-yellow{background:#fcd66314;color:var(--yellow);border:1px solid #fcd66330}
+.pill-blue{background:#8ab4f818;color:var(--blue);border:1px solid #8ab4f830}
+
+/* Navigation */
+.nav-wrap{position:fixed;z-index:100;top:16px;left:0;width:100%;padding:0 18px}
+.navbar{max-width:1160px;min-height:70px;margin:auto;padding:0 19px;background:#181f2ce8;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:var(--pill);display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 12px 40px #0004;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:900;white-space:nowrap}
+.brand img{width:39px;height:39px;object-fit:contain;border-radius:50%}
+.brand-fallback{display:none;width:39px;height:39px;border-radius:50%;place-items:center;background:var(--surface3);color:var(--blue);font-weight:900}
+.nav-links{display:flex;align-items:center;gap:19px}
+.nav-links a{font-size:.81rem;font-weight:700;color:var(--muted);transition:var(--ease)}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.lang-btn,.progress-pill,.menu-btn{border:1px solid var(--border);border-radius:var(--pill);background:var(--surface2);color:var(--text);padding:9px 13px;font-size:.76rem;font-weight:800;white-space:nowrap}
+.lang-btn,.menu-btn{cursor:pointer;transition:var(--ease)}
+.lang-btn:hover,.menu-btn:hover{color:var(--blue);background:var(--surface3)}
+.progress-pill{color:var(--green);font-family:var(--mono)}
+.menu-btn{display:none;width:40px;height:40px;padding:0;font-size:1.1rem}
+
+/* Hero */
+.hero{min-height:730px;padding:180px 0 100px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:700px;height:700px;right:-240px;top:-130px;background:radial-gradient(circle,#598bdc25,transparent 70%);pointer-events:none}
+.hero:after{content:"";position:absolute;width:420px;height:420px;left:-260px;bottom:-220px;background:radial-gradient(circle,#81c99513,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:900px;animation:fadeUp .8s ease both}
+.hero-status{display:inline-flex;align-items:center;gap:9px;background:#fcd66314;border:1px solid #fcd66330;color:var(--yellow);padding:9px 15px;border-radius:var(--pill);font-size:.76rem;font-weight:800;margin-bottom:25px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+.hero h1{font-size:clamp(3.2rem,8vw,6.6rem);font-weight:900;letter-spacing:-5px;line-height:.98;max-width:900px}
+.hero h1 span{color:var(--blue)}
+.hero-description{max-width:690px;color:var(--muted);font-size:1.08rem;line-height:1.85;margin:28px 0 32px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;gap:38px;flex-wrap:wrap;margin-top:55px}
+.meta strong{display:block;font-size:1.5rem;font-weight:900}
+.meta span{font-size:.78rem;color:var(--muted)}
+
+/* Device */
+.device-card{grid-column:span 8;background:linear-gradient(145deg,#202e45,#181f2c 75%)}
+.device-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:25px}
+.device-top h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
+.device-code{font: .78rem var(--mono);color:var(--blue);margin-top:8px}
+.device-icon{width:65px;height:65px;border-radius:22px;background:var(--surface2);display:grid;place-items:center;font-size:2rem;flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;padding:8px 13px;border-radius:var(--pill);background:var(--surface2);border:1px solid var(--border);font-size:.76rem;font-weight:700}
+.chip.blue{color:var(--blue);background:#8ab4f818}
+.chip.green{color:var(--green);background:#81c99518}
+.chip.yellow{color:var(--yellow);background:#fcd66314}
+.os-flow{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:27px}
+.os-box{padding:13px 17px;border-radius:18px;background:var(--surface2);font-size:.82rem;font-weight:800}
+.os-box small{font-size:.68rem;color:var(--muted);font-weight:600}
+.os-box.current{background:#8ab4f820;color:var(--blue)}
+.os-arrow{color:var(--blue);font-size:1.4rem}
+.edition{margin-top:22px;padding:15px 17px;border-radius:20px;background:#fcd66310;border:1px solid #fcd66325}
+.edition small{display:block;color:var(--yellow);font: .68rem var(--mono);margin-bottom:4px}
+.edition strong{font-size:1.08rem}
+.device-note{margin-top:18px;color:var(--muted);font-size:.76rem}
+.team-card{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between}
+.team-count{font-size:4.5rem;line-height:1;font-weight:900;letter-spacing:-4px;color:var(--yellow)}
+.team-card h3{font-size:1.5rem;margin:14px 0 8px}
+.team-card p{color:var(--muted);font-size:.88rem}
+.team-names{display:flex;gap:9px;flex-wrap:wrap;margin-top:27px}
+.team-name{padding:10px 14px;border-radius:var(--pill);background:var(--surface2);font-weight:800;font-size:.82rem}
+
+/* Roadmap */
+.roadmap-section{background:linear-gradient(180deg,transparent,#181f2c55,transparent)}
+.roadmap-card{grid-column:span 12;padding:34px}
+.roadmap-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}
+.roadmap-head h3{font-size:1.5rem}
+.big-progress{font:700 1rem var(--mono);color:var(--green);background:#81c99515;padding:11px 16px;border-radius:var(--pill);white-space:nowrap}
+.progress-track{height:11px;width:100%;background:var(--surface3);border-radius:var(--pill);overflow:hidden}
+.progress-fill{height:100%;border-radius:var(--pill);background:linear-gradient(90deg,#6398e8,var(--blue));transition:width 1s ease}
+.roadmap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 20px;margin-top:25px}
+.phase{background:var(--surface2);padding:17px;border-radius:22px;border:1px solid transparent;transition:var(--ease)}
+.phase:hover{border-color:#8ab4f833;transform:translateY(-2px)}
+.phase-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:9px}
+.phase-name{font-size:.88rem;font-weight:800}
+.phase-percent{font: .75rem var(--mono);color:var(--blue);white-space:nowrap}
+.phase-detail{font-size:.74rem;color:var(--muted);margin-bottom:12px}
+.phase .progress-track{height:7px}
+.phase.done .progress-fill{background:var(--green)}
+.phase.active .progress-fill{background:var(--yellow)}
+.phase.pending .progress-fill{background:var(--surface3)}
+.roadmap-note{font-size:.74rem;color:var(--muted);margin-top:23px}
+
+/* Ecosystem */
+.eco-card{grid-column:span 3;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.eco-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.eco-symbol{width:45px;height:45px;border-radius:16px;background:var(--surface2);display:grid;place-items:center;color:var(--blue);font-size:1.3rem}
+.eco-card h3{font-size:1.4rem;margin:19px 0 7px}
+.eco-card p{font-size:.82rem;color:var(--muted);min-height:48px}
+.codename-toggle{display:inline-block;background:none;border:0;color:var(--blue);font:800 1.4rem var(--mono);cursor:pointer;text-align:left;overflow-wrap:anywhere;transition:opacity .2s ease}
+.codename-toggle:hover{color:var(--blue2)}
+.codename-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:5px;border-radius:6px}
+.codename-toggle.changed{font-size:.68rem;line-height:1.7;max-height:125px;overflow:auto;display:block}
+.eco-card .pill{margin-top:17px;align-self:flex-start}
+
+/* LlamaX */
+.llamax-section{position:relative}
+.llamax-panel{grid-column:span 12;padding:40px;background:linear-gradient(125deg,#dceaff12,#fcd6630b 60%,#181f2c);border:1px solid #adcfff25}
+.llamax-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:25px}
+.llamax-title{font-size:clamp(3rem,7vw,5.5rem);font-weight:900;letter-spacing:-4px;line-height:1;color:#e8f1ff}
+.llamax-title span{color:var(--yellow)}
+.llamax-subtitle{font: .75rem var(--mono);color:var(--blue);margin-top:12px;letter-spacing:.7px}
+.llamax-symbol{font-size:3.5rem;color:var(--yellow)}
+.llamax-copy{max-width:730px;color:var(--muted);font-size:1rem;margin:25px 0}
+.llamax-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--border)}
+.llamax-edition{font-size:1.12rem;font-weight:800}
+.llamax-edition small{display:block;font: .7rem var(--mono);color:var(--muted);margin-bottom:5px}
+
+/* Downloads */
+.download-card{grid-column:span 7;background:linear-gradient(145deg,#202e45,#181f2c 75%)}
+.download-side{grid-column:span 5;display:flex;flex-direction:column;justify-content:space-between}
+.download-card h3{font-size:1.7rem;margin:10px 0}
+.filename{display:block;background:#0003;border:1px solid var(--border);padding:15px;border-radius:17px;font:.73rem var(--mono);color:var(--muted);overflow-wrap:anywhere;margin:18px 0}
+.hash-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+.hash-label{font-size:.75rem;color:var(--muted)}
+.hash-value{font:.72rem var(--mono);color:var(--yellow);overflow-wrap:anywhere}
+.download-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.download-side h3{font-size:1.5rem;margin-bottom:10px}
+.download-side p{color:var(--muted);font-size:.87rem;margin-bottom:20px}
+.release-note{font-size:.76rem;color:var(--muted);margin-top:18px}
+
+/* Installation */
+.install-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.install-card{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:23px;transition:var(--ease)}
+.install-card:hover{transform:translateY(-4px);background:var(--surface2)}
+.install-number{width:43px;height:43px;border-radius:15px;background:#8ab4f81a;color:var(--blue);display:grid;place-items:center;font-weight:900;margin-bottom:20px}
+.install-card h3{font-size:1.03rem;margin-bottom:9px}
+.install-card p{font-size:.79rem;color:var(--muted);line-height:1.7}
+.warning{display:flex;gap:13px;margin-top:20px;padding:19px 22px;background:#fcd6630d;border:1px solid #fcd66328;border-radius:22px;color:var(--yellow);font-size:.83rem}
+.warning p{color:var(--muted);margin-top:4px}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:35px 0;margin-top:55px}
+.footer-content{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+.footer-brand{font-size:1.2rem;font-weight:900}
+.footer-brand span{color:var(--blue)}
+.footer-copy{font-size:.76rem;color:var(--muted);margin-top:5px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:.83rem;color:var(--muted);font-weight:700;transition:var(--ease)}
+.footer-links a:hover{color:var(--blue)}
+.footer-llamax{margin-top:8px;color:#c9d9f1}
+
+/* Motion */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--surface3);border:1px solid var(--border);border-radius:var(--pill);padding:12px 19px;font-size:.82rem;font-weight:700;z-index:200;transition:var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1000px){
+ .nav-links{gap:12px}.nav-links a{font-size:.73rem}
+ .eco-card{grid-column:span 6}
+ .device-card{grid-column:span 7}.team-card{grid-column:span 5}
+ .install-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .nav-wrap{top:10px;padding:0 10px}
+ .navbar{min-height:62px;padding:0 12px}
+ .brand{font-size:1rem}.brand img,.brand-fallback{width:35px;height:35px}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:70px;left:8px;right:8px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:24px;flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:12px;font-size:.9rem}
+ .progress-pill{display:none}
+ .device-card,.team-card,.download-card,.download-side{grid-column:span 12}
+ .roadmap-list{grid-template-columns:1fr}
+ .hero{min-height:680px;padding-top:145px}
+ .hero h1{letter-spacing:-3px}
+ .llamax-panel{padding:27px}
+}
+@media(max-width:520px){
+ .container{width:calc(100% - 30px)}
+ section{padding:65px 0}
+ .hero h1{font-size:clamp(2.9rem,14vw,4.4rem)}
+ .hero-description{font-size:.96rem}
+ .hero-meta{gap:22px}
+ .card{padding:22px}
+ .roadmap-card{padding:21px}
+ .roadmap-head{align-items:flex-start;flex-direction:column}
+ .eco-card{grid-column:span 12;min-height:200px}
+ .install-grid{grid-template-columns:1fr}
+ .llamax-heading{gap:10px}
+ .llamax-title{font-size:3.5rem}
+ .llamax-symbol{font-size:2.5rem}
+ .footer-content{align-items:flex-start;flex-direction:column}
+ .team-card{min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
+<header class="nav-wrap">
+ <nav class="navbar" aria-label="Navegación principal">
+  <a class="brand" href="#home" aria-label="AlaModX inicio">
+   <img src="logo.png" alt="AlaModX" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+   <span class="brand-fallback">A</span>
+   AlaModX
+  </a>
 
-<header class="nav-wrapper">
-<nav class="navbar">
+  <div class="nav-links" id="navLinks">
+   <a href="#device" data-i18n="nav_device">Dispositivo</a>
+   <a href="#roadmap" data-i18n="nav_progress">Progreso</a>
+   <a href="#ecosystem" data-i18n="nav_ecosystem">Ecosistema</a>
+   <a href="#llamax">LlamaX</a>
+   <a href="#downloads" data-i18n="nav_downloads">Descargas</a>
+  </div>
 
-    <a href="#home" class="brand">
-        <img src="logo.png" alt="AlaModX Logo"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-        <span class="brand-fallback">A</span>
-        AlaModX
-    </a>
-
-    <div class="nav-links" id="navLinks">
-        <a href="#device" data-i18n="nav_device">Dispositivo</a>
-        <a href="#roadmap" data-i18n="nav_roadmap">Progreso</a>
-        <a href="#versions" data-i18n="nav_versions">Proyecto</a>
-        <a href="#downloads" data-i18n="nav_downloads">Descargas</a>
-        <a href="#about" data-i18n="nav_about">Acerca de</a>
-    </div>
-
-    <div class="nav-actions">
-        <button class="lang-button" id="langButton" type="button">ES / EN</button>
-        <button class="mobile-menu" id="mobileMenu"
-                type="button" aria-label="Abrir menú"
-                aria-expanded="false">☰</button>
-    </div>
-
-</nav>
+  <div class="nav-actions">
+   <span class="progress-pill">70% <span data-i18n="nav_global">GLOBAL</span></span>
+   <button class="lang-btn" id="langButton" type="button" aria-label="Change language">ES / EN</button>
+   <button class="menu-btn" id="menuButton" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </div>
+ </nav>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-<div class="container">
-<div class="hero-content">
-
-    <div class="status-pill">
-        <span class="status-dot"></span>
-        <span data-i18n="hero_status">ANDROID 11 · EN DESARROLLO</span>
-    </div>
-
-    <h1 data-i18n="hero_title">
-        Segunda vida para el <span>hardware clásico.</span>
-    </h1>
-
-    <p class="hero-description" data-i18n="hero_description">
-        Desarrollamos y optimizamos sistemas Android para dispositivos que el tiempo dejó atrás. Porque el hardware antiguo todavía tiene mucho que ofrecer.
-    </p>
-
-    <div class="hero-buttons">
-        <a href="#roadmap" class="btn btn-primary">
-            <span data-i18n="hero_progress">Ver progreso</span> ↗
-        </a>
-
-        <a href="https://github.com/matache2/AlaModX"
-           target="_blank" rel="noopener noreferrer"
-           class="btn btn-secondary">GitHub ↗</a>
-    </div>
-
-    <div class="hero-meta">
-        <div class="meta-item">
-            <strong>02</strong>
-            <span data-i18n="meta_devs">Desarrolladores</span>
-        </div>
-
-        <div class="meta-item">
-            <strong>01</strong>
-            <span data-i18n="meta_device">Dispositivo objetivo</span>
-        </div>
-
-        <div class="meta-item">
-            <strong>18.1</strong>
-            <span data-i18n="meta_lineage">LineageOS base</span>
-        </div>
-    </div>
-
-</div>
-</div>
+ <div class="container">
+  <div class="hero-content">
+   <div class="hero-status"><span class="dot"></span><span data-i18n="hero_status">ANDROID LEGACY · DESARROLLO ACTIVO</span></div>
+   <h1 data-i18n="hero_title">Segunda vida para el <span>hardware clásico.</span></h1>
+   <p class="hero-description" data-i18n="hero_description">
+    AlaModX (Android Legacy All-In-One Modification eXtras) desarrolla y optimiza sistemas modernos para dispositivos abandonados por sus fabricantes. Tecnología, experimentación y nuevas oportunidades para hardware clásico.
+   </p>
+   <div class="hero-buttons">
+    <a class="btn btn-primary" href="#downloads"><span data-i18n="hero_downloads">Ver descargas</span> ↗</a>
+    <a class="btn btn-secondary" href="https://x.com/_alamodx" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a>
+   </div>
+   <div class="hero-meta">
+    <div class="meta"><strong>02</strong><span data-i18n="meta_devs">Desarrolladores</span></div>
+    <div class="meta"><strong>70%</strong><span data-i18n="meta_progress">Progreso global</span></div>
+    <div class="meta"><strong>11</strong><span data-i18n="meta_android">Android objetivo</span></div>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="device">
-<div class="container">
+ <div class="container">
+  <div class="eyebrow" data-i18n="device_eyebrow">DISPOSITIVO PRINCIPAL</div>
+  <h2 class="section-title" data-i18n="device_title">Una tablet clásica. Un salto enorme.</h2>
+  <p class="section-desc" data-i18n="device_desc">El objetivo actual de desarrollo de AlaModX: llevar Android 11 a la Samsung Galaxy Tab 3 Lite.</p>
 
-    <div class="eyebrow" data-i18n="device_eyebrow">HARDWARE OBJETIVO</div>
-
-    <h2 class="section-title" data-i18n="device_title">
-        Un dispositivo. Un nuevo comienzo.
-    </h2>
-
-    <p class="section-description" data-i18n="device_description">
-        Nuestro objetivo actual es llevar Android 11 a una tablet Samsung de 2013.
-    </p>
-
-    <div class="bento-grid">
-
-        <article class="card device-card reveal">
-            <div class="device-top">
-                <div>
-                    <div class="card-label" data-i18n="device_label">DISPOSITIVO OBJETIVO</div>
-                    <h3>Samsung Galaxy<br>Tab 3 Lite</h3>
-                    <div class="device-code">SM-T113 · goyavewifi</div>
-                </div>
-                <div class="device-icon">▣</div>
-            </div>
-
-            <div class="chip-list">
-                <span class="chip blue">Spreadtrum SC8830</span>
-                <span class="chip">1.3 GHz</span>
-                <span class="chip">1 GB RAM</span>
-                <span class="chip">8 GB ROM</span>
-                <span class="chip yellow">32-bit ARM</span>
-            </div>
-
-            <div class="os-transition">
-                <div class="os-version">
-                    <span style="color:var(--muted)">Android</span><br>
-                    4.4.4 KitKat
-                </div>
-                <div class="os-arrow">→</div>
-                <div class="os-version highlight">
-                    <span>Android 11</span><br>
-                    LineageOS 18.1
-                </div>
-            </div>
-
-            <p style="color:var(--muted);font-size:.77rem;margin-top:18px;"
-               data-i18n="device_note">
-                Objetivo de desarrollo. La compatibilidad final dependerá de las pruebas y del primer arranque.
-            </p>
-        </article>
-
-        <article class="card team-card reveal">
-            <div>
-                <div class="card-label" data-i18n="team_label">DESARROLLO INDEPENDIENTE</div>
-                <div class="team-number">02</div>
-                <h3 data-i18n="team_title">Pequeño equipo. Grandes ideas.</h3>
-                <p data-i18n="team_description">
-                    Dos desarrolladores trabajando en investigación, compilación, optimización y personalización de Android.
-                </p>
-            </div>
-
-            <div class="team-members">
-                <div class="member" title="Developer 01">J</div>
-                <div class="member" title="Developer 02">A</div>
-            </div>
-        </article>
-
+  <div class="bento">
+   <article class="card device-card reveal">
+    <div class="device-top">
+     <div>
+      <div class="eyebrow" data-i18n="device_target">HARDWARE OBJETIVO</div>
+      <h3>Samsung Galaxy<br>Tab 3 Lite</h3>
+      <div class="device-code">SM-T113 · goyavewifi</div>
+     </div>
+     <div class="device-icon" aria-hidden="true">▣</div>
     </div>
-</div>
+
+    <div class="chips">
+     <span class="chip blue">Spreadtrum SC8830</span>
+     <span class="chip">Quad-core 1.3 GHz</span>
+     <span class="chip">1 GB RAM</span>
+     <span class="chip">8 GB ROM</span>
+     <span class="chip yellow">32-bit ARM</span>
+    </div>
+
+    <div class="os-flow">
+     <div class="os-box"><small>ORIGINAL</small><br>Android 4.4.4<br>KitKat</div>
+     <span class="os-arrow">→</span>
+     <div class="os-box current"><small>NEW TARGET</small><br>LineageOS 18.1<br>Android 11</div>
+    </div>
+
+    <div class="edition">
+     <small data-i18n="edition_label">EDICIÓN ALA MODX</small>
+     <strong>AlaModX 11 "SPDeath"</strong>
+    </div>
+    <p class="device-note" data-i18n="device_note">La compatibilidad final y el funcionamiento del sistema deberán confirmarse mediante el primer arranque y las pruebas de hardware.</p>
+   </article>
+
+   <article class="card team-card reveal">
+    <div>
+     <div class="eyebrow" data-i18n="team_eyebrow">DESARROLLO INDEPENDIENTE</div>
+     <div class="team-count">02</div>
+     <h3 data-i18n="team_title">Dos desarrolladores. Un proyecto.</h3>
+     <p data-i18n="team_desc">Un equipo pequeño centrado en investigación, compilación, optimización y personalización de sistemas.</p>
+    </div>
+    <div class="team-names">
+     <span class="team-name">Matache</span>
+     <span class="team-name">Alejandro</span>
+    </div>
+   </article>
+  </div>
+ </div>
 </section>
 
 <section class="roadmap-section" id="roadmap">
-<div class="container">
+ <div class="container">
+  <div class="eyebrow" data-i18n="roadmap_eyebrow">DEVELOPMENT TRACKER</div>
+  <h2 class="section-title" data-i18n="roadmap_title">El progreso de SPDeath.</h2>
+  <p class="section-desc" data-i18n="roadmap_desc">Diez etapas para llevar AlaModX 11 a la Galaxy Tab 3 Lite SM-T113.</p>
 
-    <div class="eyebrow" data-i18n="roadmap_eyebrow">DEVELOPMENT TRACKER</div>
+  <article class="card roadmap-card reveal">
+   <div class="roadmap-head">
+    <h3 data-i18n="roadmap_overall">Progreso global del proyecto</h3>
+    <div class="big-progress">70%</div>
+   </div>
+   <div class="progress-track" role="progressbar" aria-label="Progreso global" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-fill" style="width:70%"></div>
+   </div>
 
-    <h2 class="section-title" data-i18n="roadmap_title">
-        Desarrollo de AlaModX para Android 11.
-    </h2>
-
-    <p class="section-description" data-i18n="roadmap_description">
-        Diez etapas de desarrollo para llevar Android 11 a la Galaxy Tab 3 Lite.
-    </p>
-
-    <div class="bento-grid">
-    <article class="card roadmap-card reveal">
-
-        <div class="roadmap-header">
-            <h3 data-i18n="roadmap_progress">Progreso del desarrollo</h3>
-            <div class="overall-progress" id="overallProgress">64%</div>
-        </div>
-
-        <div class="progress-track">
-            <div class="progress-fill" id="overallBar" style="width:64%"></div>
-        </div>
-
-        <div class="roadmap-list" id="roadmapList">
-
-            <div class="roadmap-item done" data-progress="100">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase1">01. Reconocimiento y análisis del dispositivo</span>
-                    <span class="roadmap-percent">100%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase1_detail">Análisis del hardware y de las particiones.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-            </div>
-
-            <div class="roadmap-item done" data-progress="100">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase2">02. Descarga del código fuente</span>
-                    <span class="roadmap-percent">100%</span>
-                </div>
-                <p class="roadmap-detail">LineageOS 18.1</p>
-                <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-            </div>
-
-            <div class="roadmap-item done" data-progress="100">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase3">03. Device tree y entorno Docker</span>
-                    <span class="roadmap-percent">100%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase3_detail">Árbol del dispositivo y entorno de compilación preparados.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-            </div>
-
-            <div class="roadmap-item done" data-progress="100">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase4">04. Configuración del build</span>
-                    <span class="roadmap-percent">100%</span>
-                </div>
-                <p class="roadmap-detail">lunch · m nothing</p>
-                <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-            </div>
-
-            <div class="roadmap-item done" data-progress="100">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase5">05. Kernel y boot.img</span>
-                    <span class="roadmap-percent">100%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase5_detail">Kernel compilado; boot.img generado y verificado.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-            </div>
-
-            <div class="roadmap-item done" data-progress="100">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase6">06. Blobs propietarios (vendor)</span>
-                    <span class="roadmap-percent">100%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase6_detail">35 blobs y makefiles preparados.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
-            </div>
-
-            <div class="roadmap-item warning" data-progress="35">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase7">07. Compilación de system.img</span>
-                    <span class="roadmap-percent">35%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase7_detail">libinit_sec corregido. Soong/Ninja en ejecución.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:35%"></div></div>
-            </div>
-
-            <div class="roadmap-item pending" data-progress="0">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase8">08. Primer arranque en SM-T113</span>
-                    <span class="roadmap-percent">0%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase8_detail">Pendiente de completar la compilación.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
-            </div>
-
-            <div class="roadmap-item pending" data-progress="0">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase9">09. Pruebas de hardware</span>
-                    <span class="roadmap-percent">0%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase9_detail">Gráficos, Wi-Fi, audio y batería.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
-            </div>
-
-            <div class="roadmap-item pending" data-progress="0">
-                <div class="roadmap-item-top">
-                    <span class="roadmap-name" data-i18n="phase10">10. Optimización y SettingX</span>
-                    <span class="roadmap-percent">0%</span>
-                </div>
-                <p class="roadmap-detail" data-i18n="phase10_detail">Android Go, ZRAM, lmkd y personalización.</p>
-                <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
-            </div>
-
-        </div>
-
-        <p style="font-size:.75rem;color:var(--muted);margin-top:24px;"
-           data-i18n="roadmap_note">
-            El porcentaje general es la media de las diez etapas. No representa una ROM funcional ni una build lista para instalar.
-        </p>
-
-    </article>
+   <div class="roadmap-list">
+    <div class="phase done" data-progress="100">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase1">01. Reconocimiento y análisis del dispositivo</span><span class="phase-percent">100%</span></div>
+     <p class="phase-detail" data-i18n="phase1_detail">Análisis del hardware y las particiones.</p>
+     <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
     </div>
-</div>
+
+    <div class="phase done" data-progress="100">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase2">02. Descarga del código fuente</span><span class="phase-percent">100%</span></div>
+     <p class="phase-detail">LineageOS 18.1</p>
+     <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="phase done" data-progress="100">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase3">03. Device tree y entorno Docker</span><span class="phase-percent">100%</span></div>
+     <p class="phase-detail" data-i18n="phase3_detail">Árbol del dispositivo y entorno preparados.</p>
+     <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="phase done" data-progress="100">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase4">04. Configuración del build</span><span class="phase-percent">100%</span></div>
+     <p class="phase-detail mono">lunch · m nothing</p>
+     <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="phase done" data-progress="100">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase5">05. Kernel y boot.img</span><span class="phase-percent">100%</span></div>
+     <p class="phase-detail" data-i18n="phase5_detail">Kernel compilado; boot.img generado y verificado.</p>
+     <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="phase done" data-progress="100">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase6">06. Blobs propietarios (vendor)</span><span class="phase-percent">100%</span></div>
+     <p class="phase-detail" data-i18n="phase6_detail">35 blobs y makefiles preparados.</p>
+     <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="phase active" data-progress="90">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase7">07. Compilación de system.img</span><span class="phase-percent">90%</span></div>
+     <p class="phase-detail" data-i18n="phase7_detail">SELinux y HALs adaptados. Empaquetando sistema (84 %+ en Ninja).</p>
+     <div class="progress-track"><div class="progress-fill" style="width:90%"></div></div>
+    </div>
+
+    <div class="phase pending" data-progress="0">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase8">08. Primer arranque en SM-T113</span><span class="phase-percent">0%</span></div>
+     <p class="phase-detail" data-i18n="phase8_detail">Pendiente de completar la compilación.</p>
+     <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="phase pending" data-progress="0">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase9">09. Pruebas de hardware</span><span class="phase-percent">0%</span></div>
+     <p class="phase-detail" data-i18n="phase9_detail">Gráficos, Wi-Fi, audio y batería.</p>
+     <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="phase pending" data-progress="0">
+     <div class="phase-top"><span class="phase-name" data-i18n="phase10">10. Optimización y SettingX</span><span class="phase-percent">0%</span></div>
+     <p class="phase-detail" data-i18n="phase10_detail">Android Go, ZRAM, lmkd y personalización.</p>
+     <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+   </div>
+
+   <p class="roadmap-note" data-i18n="roadmap_note">El 70% es el indicador global del proyecto. Las etapas individuales muestran su propio avance y no implican que exista ya una ROM funcional o una build pública lista para instalar.</p>
+  </article>
+ </div>
 </section>
 
-<section id="versions">
-<div class="container">
+<section id="ecosystem">
+ <div class="container">
+  <div class="eyebrow" data-i18n="eco_eyebrow">ALA MODX ECOSYSTEM</div>
+  <h2 class="section-title" data-i18n="eco_title">Dispositivos y próximos lanzamientos.</h2>
+  <p class="section-desc" data-i18n="eco_desc">Proyectos actuales y futuras ideas dentro del ecosistema AlaModX.</p>
 
-    <div class="eyebrow" data-i18n="versions_eyebrow">PROYECTO ACTUAL</div>
-
-    <h2 class="section-title" data-i18n="versions_title">AlaModX.</h2>
-
-    <p class="section-description" data-i18n="versions_description">
-        Estado actual del desarrollo y su base tecnológica.
-    </p>
-
-    <div class="bento-grid">
-
-        <article class="card version-card current reveal">
-            <div class="version-number">CURRENT DEVELOPMENT</div>
-            <h3>AlaModX · Android 11</h3>
-            <p data-i18n="version_current_desc">
-                Desarrollo basado en LineageOS 18.1 para la Samsung Galaxy Tab 3 Lite SM-T113.
-            </p>
-            <div class="chip-list">
-                <span class="chip blue">Android 11</span>
-                <span class="chip">LineageOS 18.1</span>
-                <span class="chip yellow" data-i18n="version_current_status">En desarrollo</span>
-            </div>
-        </article>
-
-        <article class="card version-card reveal">
-            <div class="version-number">PROJECT GOAL</div>
-            <h3 data-i18n="version_goal_title">Segunda vida para el hardware clásico.</h3>
-            <p data-i18n="version_goal_desc">
-                Investigar, compilar y optimizar sistemas para ampliar las posibilidades de dispositivos antiguos.
-            </p>
-            <span class="chip green" data-i18n="version_goal_status">Desarrollo independiente</span>
-        </article>
-
+  <div class="bento">
+   <article class="card eco-card reveal">
+    <div>
+     <div class="eco-top"><div class="eco-symbol">▣</div><span class="pill pill-green" data-i18n="active">Desarrollo activo</span></div>
+     <h3>SPDeath</h3>
+     <p data-i18n="spdeath_desc">Proyecto de Android 11 para la Samsung Galaxy Tab 3 Lite SM-T113.</p>
     </div>
-</div>
+    <span class="chip blue">Android 11 · SM-T113</span>
+   </article>
+
+   <article class="card eco-card reveal">
+    <div>
+     <div class="eco-top"><div class="eco-symbol">⌘</div><span class="pill pill-yellow" data-i18n="coming">Pronto</span></div>
+     <button class="codename-toggle" id="rbpiToggle" type="button" aria-label="Cambiar codename de RBPi5">RBPi5</button>
+     <p data-i18n="rbpi_desc">Proyecto de Android 17 para la Raspberry Pi 5.</p>
+    </div>
+    <span class="chip">Android 17 · Raspberry Pi 5</span>
+   </article>
+
+   <article class="card eco-card reveal">
+    <div>
+     <div class="eco-top"><div class="eco-symbol">◈</div><span class="pill pill-yellow" data-i18n="coming">Pronto</span></div>
+     <h3>RockCandy</h3>
+     <p data-i18n="rock_desc">Proyecto de Android 5.1.1 para la Edison 2 QC y sus hermanas.</p>
+    </div>
+    <span class="chip">Android 5.1.1</span>
+   </article>
+
+   <article class="card eco-card reveal">
+    <div>
+     <div class="eco-top"><div class="eco-symbol">🐧</div><span class="pill pill-yellow" data-i18n="coming">Pronto</span></div>
+     <h3>LlamaX 1.0 "Ólepav"</h3>
+     <p data-i18n="llamax_card_desc">Distribución de Linux para equipos modestos y hardware antiguo.</p>
+    </div>
+    <span class="chip blue">Linux</span>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="llamax-section" id="llamax">
+ <div class="container">
+  <div class="eyebrow" data-i18n="llamax_eyebrow">A NEW BRANCH · PC & LINUX</div>
+  <div class="bento">
+   <article class="card llamax-panel reveal">
+    <div class="llamax-heading">
+     <div>
+      <h2 class="llamax-title">Llama<span>X</span></h2>
+      <p class="llamax-subtitle">LINUX LEGACY ALL-IN-ONE MODIFICATION EXTRAS</p>
+     </div>
+     <div class="llamax-symbol" aria-hidden="true">✳</div>
+    </div>
+
+    <p class="llamax-copy" data-i18n="llamax_description">El nuevo proyecto. AlaModX, pero de ordenador Linux. Destinado a equipos con especificaciones modestas y equipos antiguos.</p>
+
+    <div class="llamax-bottom">
+     <div class="llamax-edition">
+      <small data-i18n="llamax_first">PRIMERA EDICIÓN PLANIFICADA</small>
+      LlamaX 1.0 "Ólepav"
+     </div>
+     <span class="pill pill-yellow" data-i18n="coming">Pronto</span>
+    </div>
+   </article>
+  </div>
+ </div>
 </section>
 
 <section id="downloads">
-<div class="container">
+ <div class="container">
+  <div class="eyebrow" data-i18n="downloads_eyebrow">RELEASE CENTER</div>
+  <h2 class="section-title" data-i18n="downloads_title">Descargas.</h2>
+  <p class="section-desc" data-i18n="downloads_desc">La futura publicación de AlaModX 11 y sus archivos oficiales.</p>
 
-    <div class="eyebrow" data-i18n="downloads_eyebrow">RELEASE CENTER</div>
-
-    <h2 class="section-title" data-i18n="downloads_title">Descargas.</h2>
-
-    <p class="section-description" data-i18n="downloads_description">
-        Consulta las publicaciones oficiales y el estado de las próximas builds.
-    </p>
-
-    <div class="bento-grid">
-
-        <article class="card release-card reveal">
-            <div class="card-label">ANDROID 11 · LINEAGEOS 18.1</div>
-            <h3>AlaModX</h3>
-
-            <div class="chip-list">
-                <span class="chip blue">LineageOS 18.1</span>
-                <span class="chip yellow">UNOFFICIAL</span>
-                <span class="chip">goyavewifi</span>
-                <span class="chip">SM-T113</span>
-            </div>
-
-            <div class="release-status" data-i18n="release_status">
-                Compilación en desarrollo
-            </div>
-
-            <p data-i18n="release_description">
-                La compilación de system.img todavía está en curso. Aún no existe una build pública verificada.
-            </p>
-
-            <code class="filename" data-i18n="release_filename">
-                Build pública · Todavía no disponible
-            </code>
-        </article>
-
-        <article class="card release-side reveal">
-            <div>
-                <div class="release-icon">📦</div>
-                <div class="card-label">GITHUB</div>
-                <h3 data-i18n="github_title">Código y desarrollo.</h3>
-                <p data-i18n="github_description">
-                    Consulta el repositorio, el código fuente y las futuras publicaciones del proyecto.
-                </p>
-            </div>
-
-            <a href="https://github.com/matache2/AlaModX"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-primary full-button">
-                <span data-i18n="github_button">Visitar GitHub</span> ↗
-            </a>
-        </article>
-
+  <div class="bento">
+   <article class="card download-card reveal">
+    <div class="eyebrow">ANDROID 11 · LINEAGEOS 18.1</div>
+    <h3>AlaModX 11 "SPDeath"</h3>
+    <div class="chips">
+     <span class="chip blue">Android 11</span>
+     <span class="chip">LineageOS 18.1</span>
+     <span class="chip yellow">UNOFFICIAL</span>
+     <span class="chip">goyavewifi</span>
     </div>
 
-    <p style="color:var(--muted);font-size:.78rem;margin-top:20px;"
-       data-i18n="download_note">
-        La build de Android 11 todavía no está disponible para el público. No instales archivos experimentales ni versiones sin verificar.
-    </p>
+    <span class="filename">AlaModX-11.0-2026-UNOFFICIAL-goyavewifi.zip</span>
 
-</div>
+    <div class="hash-box">
+     <span class="hash-label">SHA256:</span>
+     <span class="hash-value" id="shaValue" data-i18n="hash_pending">Pendiente de publicación</span>
+    </div>
+
+    <div class="download-actions">
+     <a class="btn btn-primary" href="https://github.com/matache2/alamodx/releases" target="_blank" rel="noopener noreferrer" data-i18n="release_button">Ver releases ↗</a>
+     <button class="btn btn-secondary" id="copyHash" type="button" disabled title="El hash se añadirá cuando exista una build verificada" data-i18n="hash_button">SHA256 no disponible</button>
+    </div>
+   </article>
+
+   <article class="card download-side reveal">
+    <div>
+     <div class="device-icon" style="margin-bottom:20px">📦</div>
+     <div class="eyebrow">GITHUB</div>
+     <h3 data-i18n="github_title">Código, versiones y desarrollo.</h3>
+     <p data-i18n="github_desc">Consulta el repositorio oficial y las futuras publicaciones de AlaModX.</p>
+    </div>
+    <a class="btn btn-secondary" href="https://github.com/matache2/alamodx" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+   </article>
+  </div>
+
+  <p class="release-note" data-i18n="download_note">El nombre del archivo corresponde a la futura build prevista. No hay un paquete público verificado ni un SHA256 publicado todavía. Comprueba siempre la información de la página oficial de releases.</p>
+ </div>
 </section>
 
 <section id="installation">
-<div class="container">
+ <div class="container">
+  <div class="eyebrow" data-i18n="install_eyebrow">INSTALLATION OVERVIEW</div>
+  <h2 class="section-title" data-i18n="install_title">Guía rápida de instalación.</h2>
+  <p class="section-desc" data-i18n="install_desc">Resumen de las fases previstas para una futura instalación en el modelo compatible.</p>
 
-    <div class="eyebrow" data-i18n="install_eyebrow">INSTALLATION GUIDE</div>
+  <div class="install-grid">
+   <article class="install-card reveal">
+    <div class="install-number">01</div>
+    <h3 data-i18n="install1_title">Backup EFS</h3>
+    <p data-i18n="install1_desc">Antes de modificar el dispositivo, conserva una copia de seguridad de EFS y de los datos importantes. Guarda las copias fuera de la tablet.</p>
+   </article>
 
-    <h2 class="section-title" data-i18n="install_title">Documentación de instalación.</h2>
+   <article class="install-card reveal">
+    <div class="install-number">02</div>
+    <h3 data-i18n="install2_title">TWRP por Odin</h3>
+    <p data-i18n="install2_desc">La documentación oficial indicará la recuperación compatible y el procedimiento validado para el modelo SM-T113.</p>
+   </article>
 
-    <p class="section-description" data-i18n="install_description">
-        La documentación específica se publicará cuando exista una build probada.
-    </p>
+   <article class="install-card reveal">
+    <div class="install-number">03</div>
+    <h3 data-i18n="install3_title">Wipe</h3>
+    <p data-i18n="install3_desc">La guía de la versión especificará qué particiones deben prepararse. No borres particiones adicionales por tu cuenta.</p>
+   </article>
 
-    <div class="install-grid">
+   <article class="install-card reveal">
+    <div class="install-number">04</div>
+    <h3 data-i18n="install4_title">Flashear ZIP</h3>
+    <p data-i18n="install4_desc">Instala únicamente el ZIP oficial para goyavewifi cuando esté publicado, probado y acompañado de sus instrucciones y checksum.</p>
+   </article>
+  </div>
 
-        <article class="install-card reveal">
-            <div class="install-number">01</div>
-            <h3 data-i18n="step1_title">Compatibilidad</h3>
-            <p data-i18n="step1_desc">Comprueba que el dispositivo sea exactamente el modelo SM-T113 y que la build corresponda a goyavewifi.</p>
-        </article>
-
-        <article class="install-card reveal">
-            <div class="install-number">02</div>
-            <h3 data-i18n="step2_title">Copia de seguridad</h3>
-            <p data-i18n="step2_desc">Conserva una copia de los datos importantes antes de realizar cualquier modificación.</p>
-        </article>
-
-        <article class="install-card reveal">
-            <div class="install-number">03</div>
-            <h3 data-i18n="step3_title">Documentación</h3>
-            <p data-i18n="step3_desc">Sigue exclusivamente las instrucciones oficiales que acompañen a la versión publicada.</p>
-        </article>
-
-        <article class="install-card reveal">
-            <div class="install-number">04</div>
-            <h3 data-i18n="step4_title">Verificación</h3>
-            <p data-i18n="step4_desc">Comprueba la integridad del archivo y su checksum cuando se publique una versión oficial.</p>
-        </article>
-
-    </div>
-
-    <div class="install-warning">
-        <span style="font-size:1.4rem;">⚠</span>
-        <div>
-            <strong data-i18n="warning_title">Importante</strong>
-            <p data-i18n="warning_desc">
-                AlaModX para Android 11 está en desarrollo. Esta sección es informativa y no constituye una guía para instalar una build todavía no publicada. Modificar el software de un dispositivo puede provocar pérdida de datos o problemas de arranque.
-            </p>
-        </div>
-    </div>
-
-</div>
+  <div class="warning">
+   <span aria-hidden="true">⚠</span>
+   <div>
+    <strong data-i18n="warning_title">Importante</strong>
+    <p data-i18n="warning_desc">Esta sección es orientativa, no una guía validada. AlaModX 11 todavía está en desarrollo y no debe instalarse ningún paquete experimental o no verificado. Un procedimiento incorrecto puede causar pérdida de datos o dejar el dispositivo sin arrancar. Espera a la publicación de instrucciones específicas y probadas.</p>
+   </div>
+  </div>
+ </div>
 </section>
-
-<section id="about">
-<div class="container">
-<div class="bento-grid">
-
-    <article class="card about-card reveal">
-        <div>
-            <div class="eyebrow">ABOUT ALAMODX</div>
-            <h3 data-i18n="about_title">Old devices. New life.</h3>
-            <p data-i18n="about_description">
-                AlaModX es un proyecto independiente de desarrollo de custom ROMs. Investigamos, compilamos y optimizamos Android para extender la vida útil de dispositivos antiguos. Nuestro objetivo es experimentar, aprender y demostrar que el hardware clásico todavía puede ofrecer mucho.
-            </p>
-        </div>
-        <div class="about-symbol">✳</div>
-    </article>
-
-</div>
-</div>
-</section>
-
-<section id="contact">
-<div class="container">
-<div class="bento-grid">
-
-    <article class="card contact-card reveal">
-        <div>
-            <div class="eyebrow" data-i18n="contact_eyebrow">GET IN TOUCH</div>
-            <h3 data-i18n="contact_title">Conecta con AlaModX.</h3>
-            <p data-i18n="contact_description">
-                Sigue el desarrollo, descubre novedades o contacta con el equipo.
-            </p>
-        </div>
-
-        <div class="contact-links">
-            <a class="btn btn-secondary"
-               href="https://www.tiktok.com/@alamodx"
-               target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-
-            <a class="btn btn-secondary"
-               href="https://www.youtube.com/@alamodx"
-               target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-
-            <a class="btn btn-primary"
-               href="mailto:alamodx@proton.me">Email ↗</a>
-        </div>
-    </article>
-
-</div>
-</div>
-</section>
-
 </main>
 
 <footer>
-<div class="container">
-<div class="footer-content">
-
-    <div>
-        <div class="footer-brand">AlaMod<span>X</span></div>
-        <p class="footer-copy">
-            © <span id="year">2026</span> AlaModX.
-            <span data-i18n="copyright">Todos los derechos reservados.</span>
-        </p>
-        <p class="footer-copy" data-i18n="footer_team">Desarrollado por Matache y Alejandro.</p>
-    </div>
-
-    <div class="footer-links">
-        <a href="https://github.com/matache2/AlaModX" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://www.tiktok.com/@alamodx" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-        <a href="https://www.youtube.com/@alamodx" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-        <a href="mailto:alamodx@proton.me">Email ↗</a>
-    </div>
-
-</div>
-</div>
+ <div class="container">
+  <div class="footer-content">
+   <div>
+    <div class="footer-brand">AlaMod<span>X</span></div>
+    <p class="footer-copy">© 2026 AlaModX. <span data-i18n="copyright">Todos los derechos reservados.</span></p>
+    <p class="footer-copy" data-i18n="footer_team">Desarrollado por Matache y Alejandro.</p>
+    <p class="footer-copy footer-llamax">© 2026 LLamaX. (parte de AlaModX) <span data-i18n="copyright">Todos los derechos reservados.</span></p>
+   </div>
+   <div class="footer-links">
+    <a href="https://github.com/matache2/alamodx" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://x.com/_alamodx" target="_blank" rel="noopener noreferrer">X ↗</a>
+   </div>
+  </div>
+ </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const translations = {
-    es: {
-        nav_device:"Dispositivo",
-        nav_roadmap:"Progreso",
-        nav_versions:"Proyecto",
-        nav_downloads:"Descargas",
-        nav_about:"Acerca de",
-
-        hero_status:"ANDROID 11 · EN DESARROLLO",
-        hero_title:'Segunda vida para el <span>hardware clásico.</span>',
-        hero_description:"Desarrollamos y optimizamos sistemas Android para dispositivos que el tiempo dejó atrás. Porque el hardware antiguo todavía tiene mucho que ofrecer.",
-        hero_progress:"Ver progreso",
-
-        meta_devs:"Desarrolladores",
-        meta_device:"Dispositivo objetivo",
-        meta_lineage:"LineageOS base",
-
-        device_eyebrow:"HARDWARE OBJETIVO",
-        device_title:"Un dispositivo. Un nuevo comienzo.",
-        device_description:"Nuestro objetivo actual es llevar Android 11 a una tablet Samsung de 2013.",
-        device_label:"DISPOSITIVO OBJETIVO",
-        device_note:"Objetivo de desarrollo. La compatibilidad final dependerá de las pruebas y del primer arranque.",
-
-        team_label:"DESARROLLO INDEPENDIENTE",
-        team_title:"Pequeño equipo. Grandes ideas.",
-        team_description:"Dos desarrolladores trabajando en investigación, compilación, optimización y personalización de Android.",
-
-        roadmap_eyebrow:"SEGUIMIENTO DEL DESARROLLO",
-        roadmap_title:"Desarrollo de AlaModX para Android 11.",
-        roadmap_description:"Diez etapas de desarrollo para llevar Android 11 a la Galaxy Tab 3 Lite.",
-        roadmap_progress:"Progreso del desarrollo",
-        roadmap_note:"El porcentaje general es la media de las diez etapas. No representa una ROM funcional ni una build lista para instalar.",
-
-        phase1:"01. Reconocimiento y análisis del dispositivo",
-        phase1_detail:"Análisis del hardware y de las particiones.",
-        phase2:"02. Descarga del código fuente",
-        phase3:"03. Device tree y entorno Docker",
-        phase3_detail:"Árbol del dispositivo y entorno de compilación preparados.",
-        phase4:"04. Configuración del build",
-        phase5:"05. Kernel y boot.img",
-        phase5_detail:"Kernel compilado; boot.img generado y verificado.",
-        phase6:"06. Blobs propietarios (vendor)",
-        phase6_detail:"35 blobs y makefiles preparados.",
-        phase7:"07. Compilación de system.img",
-        phase7_detail:"libinit_sec corregido. Soong/Ninja en ejecución.",
-        phase8:"08. Primer arranque en SM-T113",
-        phase8_detail:"Pendiente de completar la compilación.",
-        phase9:"09. Pruebas de hardware",
-        phase9_detail:"Gráficos, Wi-Fi, audio y batería.",
-        phase10:"10. Optimización y SettingX",
-        phase10_detail:"Android Go, ZRAM, lmkd y personalización.",
-
-        versions_eyebrow:"PROYECTO ACTUAL",
-        versions_title:"AlaModX.",
-        versions_description:"Estado actual del desarrollo y su base tecnológica.",
-        version_current_desc:"Desarrollo basado en LineageOS 18.1 para la Samsung Galaxy Tab 3 Lite SM-T113.",
-        version_current_status:"En desarrollo",
-        version_goal_title:"Segunda vida para el hardware clásico.",
-        version_goal_desc:"Investigar, compilar y optimizar sistemas para ampliar las posibilidades de dispositivos antiguos.",
-        version_goal_status:"Desarrollo independiente",
-
-        downloads_eyebrow:"CENTRO DE VERSIONES",
-        downloads_title:"Descargas.",
-        downloads_description:"Consulta las publicaciones oficiales y el estado de las próximas builds.",
-        release_status:"Compilación en desarrollo",
-        release_description:"La compilación de system.img todavía está en curso. Aún no existe una build pública verificada.",
-        release_filename:"Build pública · Todavía no disponible",
-        github_title:"Código y desarrollo.",
-        github_description:"Consulta el repositorio, el código fuente y las futuras publicaciones del proyecto.",
-        github_button:"Visitar GitHub",
-        download_note:"La build de Android 11 todavía no está disponible para el público. No instales archivos experimentales ni versiones sin verificar.",
-
-        install_eyebrow:"DOCUMENTACIÓN",
-        install_title:"Documentación de instalación.",
-        install_description:"La documentación específica se publicará cuando exista una build probada.",
-        step1_title:"Compatibilidad",
-        step1_desc:"Comprueba que el dispositivo sea exactamente el modelo SM-T113 y que la build corresponda a goyavewifi.",
-        step2_title:"Copia de seguridad",
-        step2_desc:"Conserva una copia de los datos importantes antes de realizar cualquier modificación.",
-        step3_title:"Documentación",
-        step3_desc:"Sigue exclusivamente las instrucciones oficiales que acompañen a la versión publicada.",
-        step4_title:"Verificación",
-        step4_desc:"Comprueba la integridad del archivo y su checksum cuando se publique una versión oficial.",
-        warning_title:"Importante",
-        warning_desc:"AlaModX para Android 11 está en desarrollo. Esta sección es informativa y no constituye una guía para instalar una build todavía no publicada. Modificar el software de un dispositivo puede provocar pérdida de datos o problemas de arranque.",
-
-        about_title:"Old devices. New life.",
-        about_description:"AlaModX es un proyecto independiente de desarrollo de custom ROMs. Investigamos, compilamos y optimizamos Android para extender la vida útil de dispositivos antiguos. Nuestro objetivo es experimentar, aprender y demostrar que el hardware clásico todavía puede ofrecer mucho.",
-
-        contact_eyebrow:"CONTACTO",
-        contact_title:"Conecta con AlaModX.",
-        contact_description:"Sigue el desarrollo, descubre novedades o contacta con el equipo.",
-
-        copyright:"Todos los derechos reservados.",
-        footer_team:"Desarrollado por Matache y Alejandro."
-    },
-
-    en: {
-        nav_device:"Device",
-        nav_roadmap:"Progress",
-        nav_versions:"Project",
-        nav_downloads:"Downloads",
-        nav_about:"About",
-
-        hero_status:"ANDROID 11 · IN DEVELOPMENT",
-        hero_title:'A second life for <span>classic hardware.</span>',
-        hero_description:"We develop and optimize Android systems for devices left behind by time. Old hardware still has a lot to offer.",
-        hero_progress:"View progress",
-
-        meta_devs:"Developers",
-        meta_device:"Target device",
-        meta_lineage:"LineageOS base",
-
-        device_eyebrow:"TARGET HARDWARE",
-        device_title:"One device. A new beginning.",
-        device_description:"Our current goal is to bring Android 11 to a 2013 Samsung tablet.",
-        device_label:"TARGET DEVICE",
-        device_note:"Development target. Final compatibility depends on testing and the first boot.",
-
-        team_label:"INDEPENDENT DEVELOPMENT",
-        team_title:"Small team. Big ideas.",
-        team_description:"Two developers working on Android research, building, optimization and customization.",
-
-        roadmap_eyebrow:"DEVELOPMENT TRACKER",
-        roadmap_title:"AlaModX Android 11 development.",
-        roadmap_description:"Ten development stages to bring Android 11 to the Galaxy Tab 3 Lite.",
-        roadmap_progress:"Development progress",
-        roadmap_note:"The overall percentage is the average of all ten stages. It does not represent a functional ROM or a build ready to install.",
-
-        phase1:"01. Device recognition and analysis",
-        phase1_detail:"Hardware and partition analysis.",
-        phase2:"02. LineageOS source download",
-        phase3:"03. Device tree and Docker environment",
-        phase3_detail:"Device tree and build environment prepared.",
-        phase4:"04. Build configuration",
-        phase5:"05. Kernel and boot.img",
-        phase5_detail:"Kernel compiled; boot.img generated and verified.",
-        phase6:"06. Proprietary vendor blobs",
-        phase6_detail:"35 blobs and makefiles prepared.",
-        phase7:"07. system.img compilation",
-        phase7_detail:"libinit_sec fixed. Soong/Ninja running.",
-        phase8:"08. First boot on SM-T113",
-        phase8_detail:"Waiting for compilation to finish.",
-        phase9:"09. Hardware testing",
-        phase9_detail:"Graphics, Wi-Fi, audio and battery.",
-        phase10:"10. Optimization and SettingX",
-        phase10_detail:"Android Go, ZRAM, lmkd and customization.",
-
-        versions_eyebrow:"CURRENT PROJECT",
-        versions_title:"AlaModX.",
-        versions_description:"Current development status and its technological base.",
-        version_current_desc:"Development based on LineageOS 18.1 for the Samsung Galaxy Tab 3 Lite SM-T113.",
-        version_current_status:"In development",
-        version_goal_title:"A second life for classic hardware.",
-        version_goal_desc:"Researching, building and optimizing systems to expand the possibilities of older devices.",
-        version_goal_status:"Independent development",
-
-        downloads_eyebrow:"RELEASE CENTER",
-        downloads_title:"Downloads.",
-        downloads_description:"Check official releases and the status of upcoming builds.",
-        release_status:"Build in development",
-        release_description:"system.img compilation is still in progress. There is no verified public build yet.",
-        release_filename:"Public build · Not available yet",
-        github_title:"Code and development.",
-        github_description:"Explore the repository, source code and future project releases.",
-        github_button:"Visit GitHub",
-        download_note:"The Android 11 build is not yet available to the public. Do not install experimental or unverified files.",
-
-        install_eyebrow:"DOCUMENTATION",
-        install_title:"Installation documentation.",
-        install_description:"Device-specific documentation will be published when a tested build is available.",
-        step1_title:"Compatibility",
-        step1_desc:"Make sure your device is exactly the SM-T113 model and that the build is intended for goyavewifi.",
-        step2_title:"Backup",
-        step2_desc:"Keep a backup of important data before making any modifications.",
-        step3_title:"Documentation",
-        step3_desc:"Follow only the official instructions provided with the published release.",
-        step4_title:"Verification",
-        step4_desc:"Check the file integrity and checksum when an official release is published.",
-        warning_title:"Important",
-        warning_desc:"AlaModX for Android 11 is under development. This section is informational and is not an installation guide for an unpublished build. Modifying device software can cause data loss or boot problems.",
-
-        about_title:"Old devices. New life.",
-        about_description:"AlaModX is an independent custom ROM development project. We research, build and optimize Android to extend the lifespan of older devices. Our goal is to experiment, learn and show that classic hardware still has plenty to offer.",
-
-        contact_eyebrow:"CONTACT",
-        contact_title:"Connect with AlaModX.",
-        contact_description:"Follow development, discover updates or contact the team.",
-
-        copyright:"All rights reserved.",
-        footer_team:"Developed by Matache and Alejandro."
-    }
+ es:{
+  nav_device:"Dispositivo",nav_progress:"Progreso",nav_ecosystem:"Ecosistema",nav_downloads:"Descargas",nav_global:"GLOBAL",
+  hero_status:"ANDROID LEGACY · DESARROLLO ACTIVO",
+  hero_title:'Segunda vida para el <span>hardware clásico.</span>',
+  hero_description:"AlaModX (Android Legacy All-In-One Modification eXtras) desarrolla y optimiza sistemas modernos para dispositivos abandonados por sus fabricantes. Tecnología, experimentación y nuevas oportunidades para hardware clásico.",
+  hero_downloads:"Ver descargas",meta_devs:"Desarrolladores",meta_progress:"Progreso global",meta_android:"Android objetivo",
+  device_eyebrow:"DISPOSITIVO PRINCIPAL",device_title:"Una tablet clásica. Un salto enorme.",device_desc:"El objetivo actual de desarrollo de AlaModX: llevar Android 11 a la Samsung Galaxy Tab 3 Lite.",device_target:"HARDWARE OBJETIVO",edition_label:"EDICIÓN ALA MODX",
+  device_note:"La compatibilidad final y el funcionamiento del sistema deberán confirmarse mediante el primer arranque y las pruebas de hardware.",
+  team_eyebrow:"DESARROLLO INDEPENDIENTE",team_title:"Dos desarrolladores. Un proyecto.",team_desc:"Un equipo pequeño centrado en investigación, compilación, optimización y personalización de sistemas.",
+  roadmap_eyebrow:"SEGUIMIENTO DEL DESARROLLO",roadmap_title:"El progreso de SPDeath.",roadmap_desc:"Diez etapas para llevar AlaModX 11 a la Galaxy Tab 3 Lite SM-T113.",roadmap_overall:"Progreso global del proyecto",
+  phase1:"01. Reconocimiento y análisis del dispositivo",phase1_detail:"Análisis del hardware y las particiones.",
+  phase2:"02. Descarga del código fuente",
+  phase3:"03. Device tree y entorno Docker",phase3_detail:"Árbol del dispositivo y entorno preparados.",
+  phase4:"04. Configuración del build",
+  phase5:"05. Kernel y boot.img",phase5_detail:"Kernel compilado; boot.img generado y verificado.",
+  phase6:"06. Blobs propietarios (vendor)",phase6_detail:"35 blobs y makefiles preparados.",
+  phase7:"07. Compilación de system.img",phase7_detail:"SELinux y HALs adaptados. Empaquetando sistema (84 %+ en Ninja).",
+  phase8:"08. Primer arranque en SM-T113",phase8_detail:"Pendiente de completar la compilación.",
+  phase9:"09. Pruebas de hardware",phase9_detail:"Gráficos, Wi-Fi, audio y batería.",
+  phase10:"10. Optimización y SettingX",phase10_detail:"Android Go, ZRAM, lmkd y personalización.",
+  roadmap_note:"El 70% es el indicador global del proyecto. Las etapas individuales muestran su propio avance y no implican que exista ya una ROM funcional o una build pública lista para instalar.",
+  eco_eyebrow:"ECOSISTEMA ALAMODX",eco_title:"Dispositivos y próximos lanzamientos.",eco_desc:"Proyectos actuales y futuras ideas dentro del ecosistema AlaModX.",
+  active:"Desarrollo activo",coming:"Pronto",spdeath_desc:"Proyecto de Android 11 para la Samsung Galaxy Tab 3 Lite SM-T113.",rbpi_desc:"Proyecto de Android 17 para la Raspberry Pi 5.",rock_desc:"Proyecto de Android 5.1.1 para la Edison 2 QC y sus hermanas.",llamax_card_desc:"Distribución de Linux para equipos modestos y hardware antiguo.",
+  llamax_eyebrow:"UNA NUEVA RAMA · PC Y LINUX",llamax_description:"El nuevo proyecto. AlaModX, pero de ordenador Linux. Destinado a equipos con especificaciones modestas y equipos antiguos.",llamax_first:"PRIMERA EDICIÓN PLANIFICADA",
+  downloads_eyebrow:"CENTRO DE VERSIONES",downloads_title:"Descargas.",downloads_desc:"La futura publicación de AlaModX 11 y sus archivos oficiales.",hash_pending:"Pendiente de publicación",hash_button:"SHA256 no disponible",release_button:"Ver releases ↗",github_title:"Código, versiones y desarrollo.",github_desc:"Consulta el repositorio oficial y las futuras publicaciones de AlaModX.",download_note:"El nombre del archivo corresponde a la futura build prevista. No hay un paquete público verificado ni un SHA256 publicado todavía. Comprueba siempre la información de la página oficial de releases.",
+  install_eyebrow:"RESUMEN DE INSTALACIÓN",install_title:"Guía rápida de instalación.",install_desc:"Resumen de las fases previstas para una futura instalación en el modelo compatible.",
+  install1_title:"Backup EFS",install1_desc:"Antes de modificar el dispositivo, conserva una copia de seguridad de EFS y de los datos importantes. Guarda las copias fuera de la tablet.",
+  install2_title:"TWRP por Odin",install2_desc:"La documentación oficial indicará la recuperación compatible y el procedimiento validado para el modelo SM-T113.",
+  install3_title:"Wipe",install3_desc:"La guía de la versión especificará qué particiones deben prepararse. No borres particiones adicionales por tu cuenta.",
+  install4_title:"Flashear ZIP",install4_desc:"Instala únicamente el ZIP oficial para goyavewifi cuando esté publicado, probado y acompañado de sus instrucciones y checksum.",
+  warning_title:"Importante",warning_desc:"Esta sección es orientativa, no una guía validada. AlaModX 11 todavía está en desarrollo y no debe instalarse ningún paquete experimental o no verificado. Un procedimiento incorrecto puede causar pérdida de datos o dejar el dispositivo sin arrancar. Espera a la publicación de instrucciones específicas y probadas.",
+  copyright:"Todos los derechos reservados.",footer_team:"Desarrollado por Matache y Alejandro."
+ },
+ en:{
+  nav_device:"Device",nav_progress:"Progress",nav_ecosystem:"Ecosystem",nav_downloads:"Downloads",nav_global:"GLOBAL",
+  hero_status:"ANDROID LEGACY · ACTIVE DEVELOPMENT",
+  hero_title:'A second life for <span>legacy hardware.</span>',
+  hero_description:"AlaModX (Android Legacy All-In-One Modification eXtras) develops and optimizes modern systems for devices abandoned by their manufacturers. Technology, experimentation and new possibilities for classic hardware.",
+  hero_downloads:"View downloads",meta_devs:"Developers",meta_progress:"Global progress",meta_android:"Target Android",
+  device_eyebrow:"MAIN DEVICE",device_title:"A classic tablet. A major leap.",device_desc:"AlaModX's current development target: bringing Android 11 to the Samsung Galaxy Tab 3 Lite.",device_target:"TARGET HARDWARE",edition_label:"ALAMODX EDITION",
+  device_note:"Final compatibility and system functionality must be confirmed through first boot and hardware testing.",
+  team_eyebrow:"INDEPENDENT DEVELOPMENT",team_title:"Two developers. One project.",team_desc:"A small team focused on research, building, optimization and system customization.",
+  roadmap_eyebrow:"DEVELOPMENT TRACKER",roadmap_title:"SPDeath development progress.",roadmap_desc:"Ten stages to bring AlaModX 11 to the Galaxy Tab 3 Lite SM-T113.",roadmap_overall:"Overall project progress",
+  phase1:"01. Device recognition and analysis",phase1_detail:"Hardware and partition analysis.",
+  phase2:"02. Source code download",
+  phase3:"03. Device tree and Docker environment",phase3_detail:"Device tree and build environment prepared.",
+  phase4:"04. Build configuration",
+  phase5:"05. Kernel and boot.img",phase5_detail:"Kernel compiled; boot.img generated and verified.",
+  phase6:"06. Proprietary vendor blobs",phase6_detail:"35 blobs and makefiles prepared.",
+  phase7:"07. system.img compilation",phase7_detail:"SELinux & HALs adapted. Packaging system (84%+ on Ninja).",
+  phase8:"08. First boot on SM-T113",phase8_detail:"Waiting for compilation to finish.",
+  phase9:"09. Hardware testing",phase9_detail:"Graphics, Wi-Fi, audio and battery.",
+  phase10:"10. Optimization and SettingX",phase10_detail:"Android Go, ZRAM, lmkd and customization.",
+  roadmap_note:"70% is the project's overall progress indicator. Individual stages show their own progress and do not mean that a functional ROM or public installable build is already available.",
+  eco_eyebrow:"ALAMODX ECOSYSTEM",eco_title:"Devices and upcoming releases.",eco_desc:"Current projects and future ideas within the AlaModX ecosystem.",
+  active:"Active development",coming:"Coming soon",spdeath_desc:"Android 11 project for the Samsung Galaxy Tab 3 Lite SM-T113.",rbpi_desc:"Android 17 project for the Raspberry Pi 5.",rock_desc:"Android 5.1.1 project for the Edison 2 QC and related devices.",llamax_card_desc:"Linux distribution for modest computers and older hardware.",
+  llamax_eyebrow:"A NEW BRANCH · PC & LINUX",llamax_description:"The new project. AlaModX, but for Linux computers. Designed for modest-specification and older machines.",llamax_first:"FIRST PLANNED EDITION",
+  downloads_eyebrow:"RELEASE CENTER",downloads_title:"Downloads.",downloads_desc:"The upcoming AlaModX 11 release and its official files.",hash_pending:"Not published yet",hash_button:"SHA256 unavailable",release_button:"View releases ↗",github_title:"Code, versions and development.",github_desc:"Visit the official repository and follow future AlaModX releases.",download_note:"The filename refers to the planned future build. There is no verified public package or published SHA256 yet. Always check the official releases page for updates.",
+  install_eyebrow:"INSTALLATION OVERVIEW",install_title:"Quick installation guide.",install_desc:"Overview of the planned stages for a future installation on the compatible model.",
+  install1_title:"EFS backup",install1_desc:"Before modifying the device, keep a backup of EFS and important data. Store backups outside the tablet.",
+  install2_title:"TWRP via Odin",install2_desc:"Official documentation will specify the compatible recovery and validated procedure for the SM-T113 model.",
+  install3_title:"Wipe",install3_desc:"The release guide will specify which partitions need preparation. Do not wipe additional partitions on your own.",
+  install4_title:"Flash ZIP",install4_desc:"Only install the official goyavewifi ZIP once it has been published, tested and supplied with instructions and a checksum.",
+  warning_title:"Important",warning_desc:"This section is an overview, not a validated guide. AlaModX 11 is still under development; do not install experimental or unverified packages. An incorrect procedure can cause data loss or prevent the device from booting. Wait for specific, tested instructions.",
+  copyright:"All rights reserved.",footer_team:"Developed by Matache and Alejandro."
+ }
 };
 
-/* LANGUAGE SWITCH */
+let language="es";
+const langButton=document.getElementById("langButton");
 
-let currentLanguage = "es";
-const langButton = document.getElementById("langButton");
+function setLanguage(next){
+ language=next;
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const value=translations[language][el.dataset.i18n];
+  if(value!==undefined){
+   if(el.dataset.i18n==="hero_title") el.innerHTML=value;
+   else el.textContent=value;
+  }
+ });
+ langButton.textContent=language==="es"?"ES / EN":"EN / ES";
+}
+langButton.addEventListener("click",()=>setLanguage(language==="es"?"en":"es"));
 
-function changeLanguage() {
-    currentLanguage = currentLanguage === "es" ? "en" : "es";
-    document.documentElement.lang = currentLanguage;
+/* Mobile navigation */
+const menuButton=document.getElementById("menuButton");
+const navLinks=document.getElementById("navLinks");
+menuButton.addEventListener("click",()=>{
+ const open=navLinks.classList.toggle("open");
+ menuButton.textContent=open?"✕":"☰";
+ menuButton.setAttribute("aria-expanded",String(open));
+ menuButton.setAttribute("aria-label",open?"Close menu":"Open menu");
+});
+navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+ navLinks.classList.remove("open");
+ menuButton.textContent="☰";
+ menuButton.setAttribute("aria-expanded","false");
+}));
 
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        const translation = translations[currentLanguage][key];
+/* RBPi5 Easter egg */
+const rbpiButton=document.getElementById("rbpiToggle");
+const rbpiOriginal="RBPi5";
+const rbpiSecret="RB3,1415926535 8979323846 2643383279 5028841971 6939937510 5820974944 5923078164 0628620899 8628034825 3421170679 5";
+let rbpiExpanded=false;
+rbpiButton.addEventListener("click",()=>{
+ rbpiExpanded=!rbpiExpanded;
+ rbpiButton.classList.toggle("changed",rbpiExpanded);
+ rbpiButton.textContent=rbpiExpanded?rbpiSecret:rbpiOriginal;
+ rbpiButton.setAttribute("aria-label",rbpiExpanded?"Restore RBPi5 codename":"Reveal RBPi5 codename");
+});
 
-        if (translation !== undefined) {
-            if (key === "hero_title") {
-                element.innerHTML = translation;
-            } else {
-                element.textContent = translation;
-            }
-        }
-    });
-
-    langButton.textContent = currentLanguage === "es" ? "ES / EN" : "EN / ES";
+/* SHA256: stays disabled until a real verified hash is added */
+const verifiedSha256="";
+const copyHashButton=document.getElementById("copyHash");
+const toast=document.getElementById("toast");
+let toastTimer;
+function showToast(message){
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+if(/^[a-fA-F0-9]{64}$/.test(verifiedSha256)){
+ copyHashButton.disabled=false;
+ copyHashButton.textContent="Copiar SHA256";
+ copyHashButton.addEventListener("click",async()=>{
+  try{
+   await navigator.clipboard.writeText(verifiedSha256);
+   showToast(language==="es"?"SHA256 copiado":"SHA256 copied");
+  }catch{
+   showToast(language==="es"?"No se pudo copiar el hash":"Could not copy the hash");
+  }
+ });
 }
 
-langButton.addEventListener("click", changeLanguage);
-
-/* MOBILE NAVIGATION */
-
-const mobileMenu = document.getElementById("mobileMenu");
-const navLinks = document.getElementById("navLinks");
-
-mobileMenu.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-
-    mobileMenu.textContent = isOpen ? "✕" : "☰";
-    mobileMenu.setAttribute("aria-expanded", String(isOpen));
-    mobileMenu.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        mobileMenu.textContent = "☰";
-        mobileMenu.setAttribute("aria-expanded", "false");
-        mobileMenu.setAttribute("aria-label", "Abrir menú");
-    });
-});
-
-/* ROADMAP CALCULATION */
-
-const roadmapItems = document.querySelectorAll(".roadmap-item");
-
-const totalProgress = [...roadmapItems].reduce((total, item) => {
-    return total + Number(item.dataset.progress);
-}, 0);
-
-const averageProgress = totalProgress / roadmapItems.length;
-const roundedProgress = Math.round(averageProgress);
-
-document.getElementById("overallProgress").textContent =
-    roundedProgress + "%";
-
-document.getElementById("overallBar").style.width =
-    roundedProgress + "%";
-
-/* CURRENT YEAR */
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* SCROLL REVEAL */
-
-if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold:0.1
-    });
-
-    document.querySelectorAll(".reveal").forEach(element => {
-        observer.observe(element);
-    });
-} else {
-    document.querySelectorAll(".reveal").forEach(element => {
-        element.classList.add("visible");
-    });
+/* Scroll reveal */
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.1});
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+}else{
+ document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
 }
 </script>
-
 </body>
 </html>
